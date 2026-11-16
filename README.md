@@ -9,11 +9,11 @@
 | Name | Student ID | Tutorial group | GitHub username |
 |---|---|---|---|
 | Ibrahim Ehab | 13006317 | T6 | ibrahimehab709-commits |
-| To be assigned by the TA | - | - | - |
-| To be assigned by the TA | - | - | - |
-| To be assigned by the TA | - | - | - |
-| To be assigned by the TA | - | - | - |
-| To be assigned by the TA | - | - | - |
+| mohamed farouk  | 13004548 | T6 | farouk-ux |
+| Moataz gamal  | 13006293 | T8 | moatazgamaleldahan-creator |
+| yehia tarek  | 13006870 | T8 | yehiatarek12-web |
+| mariam mahmoud | 14005095 | t1 | mariamlatiiiiif |
+| judy mohamed | 16005989 | t1 | judymohamed11 |
 
 ## 2. The idea
 
@@ -55,11 +55,11 @@ Sakan is a web application that helps university students find housing near thei
 | Member | Use case |
 |---|---|
 | Ibrahim Ehab | 1. Registration and login |
-| To be assigned by the TA | 2. Create a listing |
-| To be assigned by the TA | 3. Edit or delete a listing |
-| To be assigned by the TA | 4. Request a viewing |
-| To be assigned by the TA | 5. Accept or reject a viewing |
-| To be assigned by the TA | 6. Save to favourites |
+| moataz gamal | 2. Create a listing |
+| yehia tarek | 3. Edit or delete a listing |
+| judy abbas | 4. Request a viewing |
+| mariam mahmoud | 5. Accept or reject a viewing |
+| mohamed farouk | 6. Save to favourites |
 
 ## 5. Data model
 
