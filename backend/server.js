@@ -1,6 +1,8 @@
-
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
+const connectDB = require("./db");
+const authRoutes = require("./routes/authRoutes");
 
 const app = express();
 
@@ -12,6 +14,12 @@ app.use(express.json());
 app.get("/api/health", (req, res) => {
   res.status(200).json({ status: "ok" });
 });
+
+// Routes
+app.use("/api/auth", authRoutes);
+
+// Database
+connectDB();
 
 // Start server
 const PORT = 3000;
