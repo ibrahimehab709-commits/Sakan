@@ -21,12 +21,14 @@ function EditListing() {
           price: data.price,
           rooms: data.rooms,
           description: data.description || "",
+          imageUrl: data.imageUrl || "",
           isRented: data.isRented,
         });
       })
       .catch((err) => setError(err.message));
   }, [id]);
 
+  // text fields use value, the checkbox uses checked
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
     setForm({ ...form, [name]: type === "checkbox" ? checked : value });
@@ -58,6 +60,7 @@ function EditListing() {
     }
   };
 
+  // show Loading until the listing arrives
   if (!form) {
     return (
       <main className="page">
@@ -89,6 +92,9 @@ function EditListing() {
 
         <label>Description</label>
         <textarea name="description" value={form.description} onChange={handleChange} />
+
+        <label>Image URL</label>
+        <input name="imageUrl" type="url" placeholder="https://..." value={form.imageUrl} onChange={handleChange} />
 
         <label className="checkbox">
           <input name="isRented" type="checkbox" checked={form.isRented} onChange={handleChange} />

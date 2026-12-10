@@ -13,9 +13,14 @@ const router = express.Router();
 
 router.get("/", getListings);
 router.post("/", protect, createListing);
-// "/mine" must come before "/:id", or Express would read "mine" as an id
+
+// Yehia: the owner's listings, then edit and delete
+// "/mine" must come before "/:id", or Express would treat the word "mine" as an id
 router.get("/mine", protect, getMyListings);
+
 router.get("/:id", getListingById);
+
+// protect runs first, so only a logged-in user can edit or delete
 router.put("/:id", protect, updateListing);
 router.delete("/:id", protect, deleteListing);
 
