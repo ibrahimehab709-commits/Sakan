@@ -9,11 +9,11 @@
 | Name | Student ID | Tutorial group | GitHub username |
 |---|---|---|---|
 | Ibrahim Ehab | 13006317 | T6 | ibrahimehab709-commits |
-| mohamed farouk  | 13004548 | T6 | farouk-ux |
-| Moataz gamal  | 13006293 | T8 | moatazgamaleldahan-creator |
-| yehia tarek  | 13006870 | T8 | yehiatarek12-web |
-| mariam mahmoud | 14005095 | t1 | mariamlatiiiiif |
-| judy mohamed | 16005989 | t1 | judymohamed11 |
+| Mohamed Farouk | 13004548 | T6 | farouk-ux |
+| Moataz Gamal | 13006293 | T8 | moatazgamaleldahan-creator |
+| Yehia Tarek | 13006870 | T8 | yehiatarek12-web |
+| Mariam Mahmoud | 14005095 | T1 | mariamlatiiiiif |
+| Judy Mohamed | 16005989 | T1 | judymohamed11 |
 
 ## 2. The idea
 
@@ -55,11 +55,11 @@ Sakan is a web application that helps university students find housing near thei
 | Member | Use case |
 |---|---|
 | Ibrahim Ehab | 1. Registration and login |
-| moataz gamal | 2. Create a listing |
-| yehia tarek | 3. Edit or delete a listing |
-| judy abbas | 4. Request a viewing |
-| mariam mahmoud | 5. Accept or reject a viewing |
-| mohamed farouk | 6. Save to favourites |
+| Moataz Gamal | 2. Create a listing |
+| Yehia Tarek | 3. Edit or delete a listing |
+| Judy Mohamed | 4. Request a viewing |
+| Mariam Mahmoud | 5. Accept or reject a viewing |
+| Mohamed Farouk | 6. Save to favourites |
 
 ## 5. Data model
 
@@ -115,9 +115,6 @@ const viewingRequestSchema = new mongoose.Schema(
 
 ## 6. Run it locally
 
-> Leave this section as it is until Submission 2 (Thursday 10 December 2026,
-> 23:59). Then fill it in: we follow these steps to run your project.
-
 ### Back end
 
 ```bash
@@ -133,7 +130,6 @@ The API runs on http://localhost:3000.
 |---|---|
 | `MONGODB_URI` | The connection string of your MongoDB Atlas database |
 | `JWT_SECRET` | Any long random text, used to sign login tokens |
-| [Any other variable] | [What it is] |
 
 ### Front end
 
@@ -143,4 +139,4 @@ npm install
 npm run dev
 ```
 
-The app runs on [the address `npm run dev` prints, e.g. http://localhost:5173].
+The app runs on http://localhost:5173. It calls the API at http://localhost:3000/api, so start the back end first.
