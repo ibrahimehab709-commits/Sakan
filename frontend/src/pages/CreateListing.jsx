@@ -43,7 +43,7 @@ function CreateListing() {
         return;
       }
 
-      navigate("/listings");
+      navigate("/my-listings");
     } catch (err) {
       setError("Could not reach the server");
     }

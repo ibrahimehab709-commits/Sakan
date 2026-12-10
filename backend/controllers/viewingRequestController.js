@@ -1,6 +1,50 @@
 const ViewingRequest = require("../models/ViewingRequest");
 const Listing = require("../models/Listing");
 
+// POST /api/requests - a student asks to view a listing
+const createRequest = async (req, res) => {
+  try {
+    if (req.user.role !== "student") {
+      return res.status(403).json({ message: "Only students can request a viewing" });
+    }
+
+    const { listingId, preferredDate, message } = req.body;
+
+    if (!listingId || !preferredDate) {
+      return res.status(400).json({ message: "Listing and preferred date are required" });
+    }
+
+    const listing = await Listing.findById(listingId);
+    if (!listing || listing.isRented) {
+      return res.status(404).json({ message: "Listing not found or already rented" });
+    }
+
+    const request = await ViewingRequest.create({
+      student: req.user._id,
+      listing: listing._id,
+      preferredDate,
+      message,
+    });
+
+    res.status(201).json(request);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// GET /api/requests/mine - the student sees their own requests and their status
+const getMyRequests = async (req, res) => {
+  try {
+    const requests = await ViewingRequest.find({ student: req.user._id })
+      .populate("listing", "title area price")
+      .sort({ createdAt: -1 });
+
+    res.json(requests);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
 // GET /api/requests/incoming - the owner sees the requests sent for their listings
 const getIncomingRequests = async (req, res) => {
   try {
@@ -50,4 +94,4 @@ const updateRequestStatus = async (req, res) => {
   }
 };
 
-module.exports = { getIncomingRequests, updateRequestStatus };
+module.exports = { createRequest, getMyRequests, getIncomingRequests, updateRequestStatus };

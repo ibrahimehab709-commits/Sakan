@@ -33,6 +33,7 @@ body {
 .nav-links {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 16px;
 }
 
@@ -56,7 +57,8 @@ body {
 }
 
 .form input,
-.form select {
+.form select,
+.form textarea {
   padding: 10px;
   border: 1px solid #ccc;
   border-radius: 6px;
@@ -75,4 +77,59 @@ button {
 
 .error {
   color: #c00;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: #2e75b6;
+  color: white;
+  text-decoration: none;
+  font-size: 1rem;
+}
+
+button.danger {
+  background: #c00;
+}
+
+.card {
+  margin: 16px auto;
+  padding: 20px;
+  max-width: 600px;
+  background: white;
+  border-radius: 8px;
+}
+
+.form .checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+th,
+td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.status.accepted {
+  color: #2a7a2a;
+  font-weight: bold;
+}
+
+.status.rejected {
+  color: #c00;
+  font-weight: bold;
 }

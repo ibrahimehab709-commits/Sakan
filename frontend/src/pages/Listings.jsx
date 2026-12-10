@@ -24,7 +24,7 @@ function Listings() {
       {!error && listings.length === 0 && <p>No listings yet.</p>}
 
       {listings.map((listing) => (
-        <div key={listing._id} className="feature-card">
+        <div key={listing._id} className="card">
           {listing.imageUrl && (
             <img
               src={listing.imageUrl}
@@ -37,6 +37,7 @@ function Listings() {
           <p>{listing.price} EGP / month - {listing.rooms} rooms</p>
           {listing.description && <p>{listing.description}</p>}
           <p>Owner: {listing.owner?.name}</p>
+          <Link to={`/listings/${listing._id}`} className="btn">View details</Link>
         </div>
       ))}
     </main>

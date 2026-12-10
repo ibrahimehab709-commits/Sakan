@@ -19,6 +19,7 @@ app.get("/api/health", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/requests", require("./routes/requestRoutes"));
 app.use("/api/listings", require("./routes/listingRoutes"));
+app.use("/api/favourites", require("./routes/favouriteRoutes"));
 
 // Database
 connectDB();

@@ -14,6 +14,19 @@ function Navbar() {
     <nav className="navbar">
       <Link to="/" className="logo">Sakan</Link>
       <div className="nav-links">
+        <Link to="/listings">Listings</Link>
+        {user && user.role === "owner" && (
+          <>
+            <Link to="/my-listings">My listings</Link>
+            <Link to="/incoming-requests">Requests</Link>
+          </>
+        )}
+        {user && user.role === "student" && (
+          <>
+            <Link to="/favourites">Favourites</Link>
+            <Link to="/my-requests">My requests</Link>
+          </>
+        )}
         {user ? (
           <>
             <span>Hi, {user.name}</span>
