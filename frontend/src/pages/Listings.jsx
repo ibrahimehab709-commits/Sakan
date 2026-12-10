@@ -25,6 +25,13 @@ function Listings() {
 
       {listings.map((listing) => (
         <div key={listing._id} className="feature-card">
+          {listing.imageUrl && (
+            <img
+              src={listing.imageUrl}
+              alt={listing.title}
+              style={{ width: "100%", maxWidth: "400px", borderRadius: "8px" }}
+            />
+          )}
           <h3>{listing.title}</h3>
           <p>{listing.area} - {listing.address}</p>
           <p>{listing.price} EGP / month - {listing.rooms} rooms</p>

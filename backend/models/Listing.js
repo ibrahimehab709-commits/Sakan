@@ -10,6 +10,7 @@ const listingSchema = new mongoose.Schema(
     rooms: { type: Number, required: true },
     description: { type: String },
     isRented: { type: Boolean, default: false },
+        imageUrl: { type: String },
   },
   { timestamps: true }
 );

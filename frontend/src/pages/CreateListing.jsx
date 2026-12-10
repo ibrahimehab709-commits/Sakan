@@ -11,6 +11,7 @@ function CreateListing() {
     price: "",
     rooms: "",
     description: "",
+    imageUrl: "",
   });
   const [error, setError] = useState("");
 
@@ -71,6 +72,9 @@ function CreateListing() {
 
         <label>Description</label>
         <textarea name="description" value={form.description} onChange={handleChange} />
+
+        <label>Image URL</label>
+        <input name="imageUrl" type="url" placeholder="https://..." value={form.imageUrl} onChange={handleChange} />
 
         <button type="submit" className="btn">Add listing</button>
       </form>

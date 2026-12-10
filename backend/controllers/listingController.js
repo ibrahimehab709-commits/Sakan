@@ -7,7 +7,7 @@ const createListing = async (req, res) => {
       return res.status(403).json({ message: "Only owners can add listings" });
     }
 
-    const { title, area, address, price, rooms, description } = req.body;
+    const { title, area, address, price, rooms, description, imageUrl } = req.body;
 
     if (!title || !area || !address || !price || !rooms) {
       return res.status(400).json({ message: "Please fill in all required fields" });
@@ -21,6 +21,8 @@ const createListing = async (req, res) => {
       price,
       rooms,
       description,
+      imageUrl,
+
     });
 
     res.status(201).json(listing);
