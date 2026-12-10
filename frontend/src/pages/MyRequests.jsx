@@ -1,7 +1,61 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { API_URL, getToken } from "../api.js";
+
 function MyRequests() {
+  const [requests, setRequests] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  // load the student's own viewing requests when the page opens
+  useEffect(() => {
+    fetch(`${API_URL}/requests/mine`, {
+      headers: { Authorization: `Bearer ${getToken()}` },
+    })
+      .then(async (res) => {
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || "Could not load requests");
+        setRequests(data);
+      })
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, []);
+
   return (
     <main className="page">
       <h2>My viewing requests</h2>
+      {error && <p className="error">{error}</p>}
+      {loading && <p>Loading...</p>}
+      {!loading && requests.length === 0 && (
+        <p>
+          You have not requested any viewings yet. <Link to="/listings">Browse listings</Link>
+        </p>
+      )}
+
+      {requests.length > 0 && (
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Listing</th>
+                <th>Preferred date</th>
+                <th>Message</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {requests.map((request) => (
+                <tr key={request._id}>
+                  <td>{request.listing ? request.listing.title : "Listing removed"}</td>
+                  <td>{new Date(request.preferredDate).toLocaleDateString()}</td>
+                  <td>{request.message || "-"}</td>
+                  <td className={`status ${request.status}`}>{request.status}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </main>
   );
 }
