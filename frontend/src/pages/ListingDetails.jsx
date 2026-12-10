@@ -14,6 +14,9 @@ function ListingDetails() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
+  // the earliest date a student can pick is today
+  const today = new Date().toISOString().split("T")[0];
+
   // load the listing, and for a student also check if it is in their favourites
   useEffect(() => {
     fetch(`${API_URL}/listings/${id}`)
@@ -51,7 +54,7 @@ function ListingDetails() {
     }
   };
 
-  // send a viewing request, then show it on "My requests"
+  // Judy: send a viewing request, then go to "My requests"
   const sendRequest = async (e) => {
     e.preventDefault();
     setError("");
@@ -65,7 +68,10 @@ function ListingDetails() {
         body: JSON.stringify({ listingId: id, preferredDate, message }),
       });
       const data = await res.json();
+
+      // for example 400 "You already have a pending request for this listing"
       if (!res.ok) throw new Error(data.message || "Could not send request");
+
       navigate("/my-requests");
     } catch (err) {
       setError(err.message);
@@ -85,6 +91,13 @@ function ListingDetails() {
   return (
     <main className="page">
       <div className="card">
+        {listing.imageUrl && (
+          <img
+            src={listing.imageUrl}
+            alt={listing.title}
+            style={{ width: "100%", maxWidth: "500px", borderRadius: "8px" }}
+          />
+        )}
         <h2>{listing.title}</h2>
         <p>{listing.area} - {listing.address}</p>
         <p>{listing.price} EGP / month - {listing.rooms} rooms</p>
@@ -116,6 +129,7 @@ function ListingDetails() {
           <label>Preferred date</label>
           <input
             type="date"
+            min={today}
             value={preferredDate}
             onChange={(e) => setPreferredDate(e.target.value)}
             required

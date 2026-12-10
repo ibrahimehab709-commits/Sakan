@@ -4,6 +4,7 @@ const Listing = require("../models/Listing");
 // POST /api/requests - a student asks to view a listing
 const createRequest = async (req, res) => {
   try {
+    // only students can request a viewing
     if (req.user.role !== "student") {
       return res.status(403).json({ message: "Only students can request a viewing" });
     }
@@ -14,9 +15,20 @@ const createRequest = async (req, res) => {
       return res.status(400).json({ message: "Listing and preferred date are required" });
     }
 
+    // the listing must exist and still be available
     const listing = await Listing.findById(listingId);
     if (!listing || listing.isRented) {
       return res.status(404).json({ message: "Listing not found or already rented" });
+    }
+
+    // a student cannot send a second request while the first one is still pending
+    const existing = await ViewingRequest.findOne({
+      student: req.user._id,
+      listing: listing._id,
+      status: "pending",
+    });
+    if (existing) {
+      return res.status(400).json({ message: "You already have a pending request for this listing" });
     }
 
     const request = await ViewingRequest.create({
@@ -36,10 +48,10 @@ const createRequest = async (req, res) => {
 const getMyRequests = async (req, res) => {
   try {
     const requests = await ViewingRequest.find({ student: req.user._id })
-      .populate("listing", "title area price")
+      .populate("listing", "title area price imageUrl")
       .sort({ createdAt: -1 });
 
-    res.json(requests);
+    res.status(200).json(requests);
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
