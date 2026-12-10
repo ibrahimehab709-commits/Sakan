@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { API_URL, getToken } from "../api.js";
+import { resizeImage } from "../resizeImage.js";
 
 function EditListing() {
   const { id } = useParams();
@@ -32,6 +33,20 @@ function EditListing() {
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
     setForm({ ...form, [name]: type === "checkbox" ? checked : value });
+  };
+
+  // the owner picks a new photo from their phone or laptop
+  const handlePhoto = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    setError("");
+    try {
+      const smallPhoto = await resizeImage(file);
+      setForm({ ...form, imageUrl: smallPhoto });
+    } catch (err) {
+      setError(err.message);
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -69,6 +84,9 @@ function EditListing() {
     );
   }
 
+  // a photo from the device is saved as text starting with "data:"
+  const isUploadedPhoto = form.imageUrl.startsWith("data:");
+
   return (
     <main className="page">
       <form className="form" onSubmit={handleSubmit}>
@@ -93,8 +111,34 @@ function EditListing() {
         <label>Description</label>
         <textarea name="description" value={form.description} onChange={handleChange} />
 
-        <label>Image URL</label>
-        <input name="imageUrl" type="url" placeholder="https://..." value={form.imageUrl} onChange={handleChange} />
+        <label>Photo</label>
+        <input type="file" accept="image/*" onChange={handlePhoto} />
+
+        {!isUploadedPhoto && (
+          <>
+            <label>Or paste an image URL</label>
+            <input
+              name="imageUrl"
+              type="url"
+              placeholder="https://..."
+              value={form.imageUrl}
+              onChange={handleChange}
+            />
+          </>
+        )}
+
+        {form.imageUrl && (
+          <>
+            <img
+              src={form.imageUrl}
+              alt="Listing preview"
+              style={{ width: "100%", height: "180px", objectFit: "cover", borderRadius: "12px", marginTop: "8px" }}
+            />
+            <button type="button" className="btn-outline" onClick={() => setForm({ ...form, imageUrl: "" })}>
+              Remove photo
+            </button>
+          </>
+        )}
 
         <label className="checkbox">
           <input name="isRented" type="checkbox" checked={form.isRented} onChange={handleChange} />
